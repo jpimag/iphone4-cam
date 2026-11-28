@@ -25,7 +25,9 @@ button:focus-visible{outline:2px solid #6fb0ff;outline-offset:2px}
 @keyframes fl{50%{transform:rotateY(90deg)}}
 #vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.25) saturate(1.4) sepia(.22) brightness(1.04);opacity:0;transition:opacity .2s}
 .live #vid{opacity:1}
-#vid.mir{transform:scaleX(-1)}
+.ri{transition:transform .3s ease;transform:rotate(var(--ir,0deg))}
+.side #review{left:-53.5px;top:53.5px;width:427px;height:320px;transform:rotate(var(--ir))}
+.side .sl img{inset:auto;left:calc((320px - var(--H))/2);top:calc((var(--H) - 320px)/2);width:var(--H);height:320px;transform:rotate(var(--ir))}
 #vign{position:absolute;inset:0;background:radial-gradient(75% 70% at 50% 50%,transparent 45%,rgba(0,0,0,.55))}
 #review{position:absolute;left:0;top:0;width:320px;height:427px;object-fit:cover;display:none;transform-origin:0 0;z-index:1}
 #review.go{transition:transform .42s cubic-bezier(.55,0,.8,.2),opacity .42s}
@@ -105,13 +107,13 @@ button:focus-visible{outline:2px solid #6fb0ff;outline-offset:2px}
       <svg id="iris" width="320" height="427" viewBox="0 0 320 427"><defs><linearGradient id="bl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4b4d52"/><stop offset=".12" stop-color="#2a2b2f"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient></defs></svg>
       <div id="focus"></div>
     </div>
-    <button class="pill" id="flash" type="button" aria-label="Flash"><svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M6 0 0 8h4l-1 6 7-9H6l1-5z" fill="#fff"/></svg><span>Auto</span></button>
+    <button class="pill" id="flash" type="button" aria-label="Flash"><svg class="ri" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M6 0 0 8h4l-1 6 7-9H6l1-5z" fill="#fff"/></svg><span>Auto</span></button>
     <button class="pill" id="hdr" type="button">HDR Non</button>
-    <button class="pill" id="flip" type="button" aria-label="Changer de caméra"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M4 5h5l2-3h8l2 3h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#fff"/><path d="M10.3 11.6a4.8 4.8 0 0 1 8.6-2.4l1.4-1.1.4 4-4-.6 1.2-.9a3 3 0 0 0-5.6 1.3zM19.7 13a4.8 4.8 0 0 1-8.6 2.4l-1.4 1.1-.4-4 4 .6-1.2.9a3 3 0 0 0 5.6-1.3z" fill="#2e3034"/></svg></button>
+    <button class="pill" id="flip" type="button" aria-label="Changer de caméra"><svg class="ri" width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M4 5h5l2-3h8l2 3h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#fff"/><path d="M10.3 11.6a4.8 4.8 0 0 1 8.6-2.4l1.4-1.1.4 4-4-.6 1.2-.9a3 3 0 0 0-5.6 1.3zM19.7 13a4.8 4.8 0 0 1-8.6 2.4l-1.4 1.1-.4-4 4 .6-1.2.9a3 3 0 0 0 5.6-1.3z" fill="#2e3034"/></svg></button>
     <div id="bar">
-      <button id="th" type="button" aria-label="Pellicule"><img id="thimg" alt="" hidden></button>
-      <button id="shut" type="button" aria-label="Prendre une photo"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M4 5h6l2.5-4h9L24 5h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#3b3f44"/><circle cx="17" cy="14" r="6.3" fill="#c4c7cb"/><circle cx="17" cy="14" r="4.3" fill="#3b3f44"/></svg></button>
-      <button id="sw" type="button" aria-label="Photo ou vidéo"><svg width="15" height="11" viewBox="0 0 34 24" aria-hidden="true"><path d="M4 5h6l2.5-4h9L24 5h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#3b3f44"/></svg><span class="trk"><i></i></span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><rect x="0" y="1" width="10" height="8" rx="1.5" fill="#3b3f44"/><path d="M11 5l5-4v8z" fill="#3b3f44"/></svg></button>
+      <button id="th" type="button" aria-label="Pellicule"><img id="thimg" class="ri" alt="" hidden></button>
+      <button id="shut" type="button" aria-label="Prendre une photo"><svg class="ri" width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M4 5h6l2.5-4h9L24 5h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#3b3f44"/><circle cx="17" cy="14" r="6.3" fill="#c4c7cb"/><circle cx="17" cy="14" r="4.3" fill="#3b3f44"/></svg></button>
+      <button id="sw" type="button" aria-label="Photo ou vidéo"><svg class="ri" width="15" height="11" viewBox="0 0 34 24" aria-hidden="true"><path d="M4 5h6l2.5-4h9L24 5h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#3b3f44"/></svg><span class="trk"><i></i></span><svg class="ri" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><rect x="0" y="1" width="10" height="8" rx="1.5" fill="#3b3f44"/><path d="M11 5l5-4v8z" fill="#3b3f44"/></svg></button>
     </div>
   </section>
   <section class="view" id="roll">
@@ -167,9 +169,23 @@ const HOSTED=location.protocol==='https:'&&!/claude/.test(location.hostname)&&!/
 const st={front:false,flash:0,hdr:false,live:null,busy:false,photos:[],n:0},urls=new Map();
 try{st.n=+localStorage.getItem('ip4n')||0}catch(e){}
 const scr=$('#scr'),sl=$('#slides'),root=document.documentElement;let L={T:0,B:53};
-function fit(){const vw=innerWidth,vh=innerHeight;let s=Math.min(vw,480)/320;if(vh/s<480)s=vh/480;const H=Math.floor(vh/s),rest=H-427,B=rest<=53?53:Math.min(120,Math.max(53,Math.round(rest*.55))),T=Math.max(0,rest-B);
+const COARSE=matchMedia('(pointer:coarse)').matches,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+let A=0,IR=0,sensor=false;
+const toIR=a=>a===270?-90:a;
+function scrAngle(){let a=0;try{a=screen.orientation?screen.orientation.angle:(window.orientation||0)}catch(e){}return((a%360)+360)%360}
+function setIR(r){IR=r;root.style.setProperty('--ir',r+'deg');document.body.classList.toggle('side',r%180!==0)}
+function vidStyle(){const v=$('#vid'),side=A%180!==0;v.style.left=side?'-53.5px':'';v.style.top=side?'53.5px':'';v.style.width=side?'427px':'';v.style.height=side?'320px':'';v.style.transform=`rotate(${toIR(A)}deg)${st.front?' scaleX(-1)':''}`}
+function fit(){A=COARSE?scrAngle():0;const side=A%180!==0,vw=side?innerHeight:innerWidth,vh=side?innerWidth:innerHeight;
+  let s=Math.min(vw,480)/320;if(vh/s<480)s=vh/480;const H=Math.floor(vh/s),rest=H-427,B=rest<=53?53:Math.min(120,Math.max(53,Math.round(rest*.55))),T=Math.max(0,rest-B);
   L={T,B};root.style.setProperty('--H',H+'px');root.style.setProperty('--T',T+'px');root.style.setProperty('--B',B+'px');root.style.setProperty('--P',(T>=44?(T-32)/2:T+8)+'px');
-  scr.style.transform=`scale(${s})`;scr.style.left=Math.max(0,(vw-320*s)/2)+'px';document.body.classList.toggle('tall',B>=80)}
+  const w=320*s,hh=H*s,off=Math.max(0,(vw-w)/2);
+  const tr=A===90?`translate(0px,${off+w}px) rotate(-90deg)`:A===270?`translate(${hh}px,${off}px) rotate(90deg)`:A===180?`translate(${off+w}px,${hh}px) rotate(180deg)`:`translate(${off}px,0px)`;
+  scr.style.left='0px';scr.style.transform=`${tr} scale(${s})`;document.body.classList.toggle('tall',B>=80);
+  if(!sensor)setIR(toIR(A));vidStyle()}
+try{screen.orientation&&screen.orientation.addEventListener('change',()=>setTimeout(fit,60))}catch(e){}
+addEventListener('orientationchange',()=>setTimeout(fit,60));
+function onMotion(e){const g=e.accelerationIncludingGravity;if(!g||g.x==null||g.y==null)return;let x=g.x,y=g.y;if(IOS){x=-x;y=-y}if(Math.abs(x)<3&&Math.abs(y)<3)return;sensor=true;let r=IR;if(Math.abs(x)>Math.abs(y)+2)r=x>0?90:-90;else if(Math.abs(y)>Math.abs(x)+2)r=y>0?0:180;if(r!==IR)setIR(r)}
+addEventListener('devicemotion',onMotion);
 addEventListener('resize',fit);fit();
 function clock(){const d=new Date(),t=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('.tm').forEach(e=>e.textContent=t)}
 setInterval(clock,15000);clock();
@@ -203,13 +219,14 @@ async function develop(src,sw,sh){
 function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>res({im,u});im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
 function url(p,k){const key=p.id+k;if(!urls.has(key))urls.set(key,URL.createObjectURL(p[k]));return urls.get(key)}
 function revoke(p){['blob','orig'].forEach(k=>{const u=urls.get(p.id+k);if(u){URL.revokeObjectURL(u);urls.delete(p.id+k)}})}
+function rotCanvas(src,w,h,rot){rot=((rot%360)+360)%360;if(!rot)return null;const c=document.createElement('canvas'),cw=rot%180?h:w,ch=rot%180?w:h;c.width=cw;c.height=ch;const x=c.getContext('2d');x.translate(cw/2,ch/2);x.rotate(rot*Math.PI/180);x.drawImage(src,-w/2,-h/2);return c}
 async function shoot(file){
   if(st.busy)return;st.busy=true;
   try{
     await anim(1,200);
     let src,sw,sh,orig,u;
     if(file){const r=await loadImg(file);src=r.im;sw=src.naturalWidth;sh=src.naturalHeight;orig=file;u=r.u}
-    else{const v=$('#vid');sw=v.videoWidth;sh=v.videoHeight;const c=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d').drawImage(v,0,0);src=c;orig=await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
+    else{const v=$('#vid');sw=v.videoWidth;sh=v.videoHeight;let c=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d').drawImage(v,0,0);const rc=rotCanvas(c,sw,sh,toIR(A)-IR);if(rc){c=rc;sw=c.width;sh=c.height}src=c;orig=await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
     const res=await develop(src,sw,sh);if(u)URL.revokeObjectURL(u);
     st.n++;try{localStorage.setItem('ip4n',st.n)}catch(e){}
     const p={id:Date.now()+'-'+st.n,name:'IMG_'+String(st.n).padStart(4,'0')+'.jpg',blob:res.blob,orig,w:res.w,h:res.h,thumb:res.thumb,front:st.front,t:Date.now()};
@@ -217,7 +234,7 @@ async function shoot(file){
     const rv=$('#review');rv.style.display='block';rv.style.opacity=1;rv.src=url(p,'blob');await rv.decode().catch(()=>{});
     await anim(0,360);await sleep(600);
     const big=L.B>=80,ts=big?46:40;
-    rv.classList.add('go');rv.style.transform=`translate(12px,${427+(L.B-ts)/2}px) scale(${ts/320},${ts/427})`;rv.style.opacity=.7;
+    rv.classList.add('go');if(IR===0)rv.style.transform=`translate(12px,${427+(L.B-ts)/2}px) scale(${ts/320},${ts/427})`;rv.style.opacity=.7;
     await sleep(440);rv.style.display='none';rv.classList.remove('go');rv.style.transform='';rv.removeAttribute('src');
     setThumb();
   }catch(e){await anim(0,300);hud('Impossible de prendre la photo')}
@@ -228,7 +245,7 @@ function stopLive(){if(st.live){st.live.getTracks().forEach(t=>t.stop());st.live
 async function startLive(){
   stopLive();const md=navigator.mediaDevices;if(!md||!md.getUserMedia)throw new Error('none');
   const s=await md.getUserMedia({audio:false,video:{facingMode:st.front?'user':'environment',width:{ideal:2592},height:{ideal:1944}}});
-  st.live=s;const v=$('#vid');v.srcObject=s;v.classList.toggle('mir',st.front);await v.play().catch(()=>{});
+  st.live=s;const v=$('#vid');v.srcObject=s;vidStyle();await v.play().catch(()=>{});
   if(!v.videoWidth)await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,1500)});
   document.body.classList.add('live');
 }
@@ -247,11 +264,11 @@ $('#flash').onclick=()=>{st.flash=(st.flash+1)%3;$('#flash span').textContent=FL
 $('#hdr').onclick=()=>{st.hdr=!st.hdr;$('#hdr').textContent=st.hdr?'HDR Oui':'HDR Non'};
 $('#flip').onclick=async()=>{if(st.busy)return;st.front=!st.front;document.body.classList.toggle('front',st.front);const vf=$('#vf');vf.classList.remove('flip');void vf.offsetWidth;vf.classList.add('flip');if(st.live){await sleep(270);try{await startLive()}catch(e){}}};
 $('#sw').onclick=()=>{const b=$('#sw');b.classList.add('vid');setTimeout(()=>b.classList.remove('vid'),700)};
-$('#vf').addEventListener('pointerdown',e=>{if(st.busy||!st.live)return;const r=$('#vf').getBoundingClientRect(),f=$('#focus'),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;f.style.left=x*320+'px';f.style.top=y*427+'px';f.classList.remove('on');void f.offsetWidth;f.classList.add('on');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),1400);
+$('#vf').addEventListener('pointerdown',e=>{if(st.busy||!st.live||e.target.id!=='vign')return;const f=$('#focus'),x=e.offsetX/320,y=e.offsetY/427;f.style.left=x*320+'px';f.style.top=y*427+'px';f.classList.remove('on');void f.offsetWidth;f.classList.add('on');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),1400);
   try{const tr=st.live.getVideoTracks()[0];tr.applyConstraints({advanced:[{pointsOfInterest:[{x,y}],focusMode:'single-shot'}]}).catch(()=>{})}catch(err){}});
 $('#th').onclick=()=>{if(!st.busy&&st.photos.length)openViewer(st.photos.length-1)};
 function setThumb(){const p=st.photos[st.photos.length-1],i=$('#thimg');if(p){i.src=p.thumb;i.hidden=false}else{i.hidden=true;i.removeAttribute('src')}}
-if(HOSTED&&matchMedia('(pointer:coarse)').matches)document.addEventListener('pointerup',()=>{try{if(!document.fullscreenElement&&root.requestFullscreen)root.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}},{once:true});
+if(HOSTED&&COARSE)document.addEventListener('pointerup',()=>{try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().catch(()=>{});if(!document.fullscreenElement&&root.requestFullscreen)root.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait')).then(()=>setTimeout(fit,80)).catch(()=>{})}catch(e){}},{once:true});
 /* vues */
 function show(id){['#roll','#view'].forEach(s=>$(s).classList.toggle('show',s===id))}
 function openRoll(){const n=st.photos.length;$('#grid').innerHTML=st.photos.map((p,i)=>`<button class="gt" type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${p.thumb}" alt=""></button>`).join('')+`<div class="gf">${n?n+' photo'+(n>1?'s':''):'Aucune photo'}</div>`;show('#roll');const g=$('#grid');g.scrollTop=g.scrollHeight}
