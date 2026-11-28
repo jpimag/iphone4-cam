@@ -229,6 +229,7 @@ function frameLuma(v){try{const c=document.createElement('canvas');c.width=16;c.
 function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>res({im,u});im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
 function url(p,k){const key=p.id+k;if(!urls.has(key))urls.set(key,URL.createObjectURL(p[k]));return urls.get(key)}
 function revoke(p){['blob','orig'].forEach(k=>{const u=urls.get(p.id+k);if(u){URL.revokeObjectURL(u);urls.delete(p.id+k)}})}
+function rotCanvas(src,w,h,rot){rot=((rot%360)+360)%360;if(!rot)return null;const c=document.createElement('canvas'),cw=rot%180?h:w,ch=rot%180?w:h;c.width=cw;c.height=ch;const x=c.getContext('2d');x.translate(cw/2,ch/2);x.rotate(rot*Math.PI/180);x.drawImage(src,-w/2,-h/2);return c}
 async function shoot(file){
   if(st.busy)return;st.busy=true;
   try{
